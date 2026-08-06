@@ -1,4 +1,6 @@
 resource "port_webhook" "hcp_terraform_run_status" {
+  count = var.enabled ? 1 : 0
+
   identifier  = "hcp_terraform_run_status"
   title       = "HCP Terraform run status"
   description = "Receives terminal HCP Terraform run notifications for no-code Lambda workspaces."
@@ -45,11 +47,13 @@ resource "port_webhook" "hcp_terraform_run_status" {
 }
 
 resource "tfe_project_notification_configuration" "port_run_status" {
+  count = var.enabled ? 1 : 0
+
   name             = "Port no-code Lambda execution status"
   enabled          = true
   destination_type = "generic"
   project_id       = var.hcp_project_id
-  url              = port_webhook.hcp_terraform_run_status.url
+  url              = port_webhook.hcp_terraform_run_status[0].url
   token_wo         = var.hcp_notification_token
   token_wo_version = var.hcp_notification_token_version
   triggers         = ["run:completed", "run:errored"]

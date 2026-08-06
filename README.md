@@ -14,6 +14,17 @@ The child module owns the `port_webhook` and
 `tfe_project_notification_configuration` resources. It inherits provider
 configuration from the parent and does not declare provider blocks.
 
+## Terraform CE GitHub Actions webhook
+
+The `ce_github_actions_run_status` child module creates a dedicated SHA-256
+HMAC-protected webhook for Terraform Community Edition GitHub Actions runs.
+It is independent of the disabled HCP notification integration, which remains
+blocked until Port supports HCP Terraform's SHA512 signatures.
+
+Set `TF_VAR_ce_webhook_secret` to the same secret configured as
+`PORT_CE_WEBHOOK_SECRET` in the Community Edition repository. After apply,
+set `PORT_CE_WEBHOOK_URL` to the `ce_port_webhook_url` output.
+
 ## Status mapping
 
 - `run:completed` updates the deployment to `Applied`.

@@ -29,6 +29,7 @@ jobs:
       TF_VAR_port_client_secret: ${{ secrets.PORT_CLIENT_SECRET }}
       TF_VAR_tfe_token: ${{ secrets.TFE_TOKEN }}
       TF_VAR_hcp_notification_token: ${{ secrets.HCP_NOTIFICATION_TOKEN }}
+      TF_VAR_ce_webhook_secret: ${{ secrets.PORT_CE_WEBHOOK_SECRET }}
 
     steps:
       - uses: actions/checkout@v4

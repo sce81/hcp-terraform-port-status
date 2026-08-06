@@ -1,3 +1,8 @@
+variable "enabled" {
+  description = "Whether to create the HCP Terraform notification resources."
+  type        = bool
+}
+
 variable "hcp_notification_token" {
   description = "Shared secret HCP Terraform uses to HMAC-sign generic notifications."
   type        = string
