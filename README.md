@@ -4,6 +4,16 @@ This stack creates a Port generic webhook and an HCP Terraform project-level
 notification configuration. HCP Terraform sends terminal run events directly
 to Port, where the webhook updates the matching `nocode_hcp_deployment` entity.
 
+## Module structure
+
+The repository root is the parent module. It configures the Port and HCP
+Terraform providers, looks up the `NoCode-Deployments` project, and composes
+the child module at `modules/hcp_terraform_run_status`.
+
+The child module owns the `port_webhook` and
+`tfe_project_notification_configuration` resources. It inherits provider
+configuration from the parent and does not declare provider blocks.
+
 ## Status mapping
 
 - `run:completed` updates the deployment to `Applied`.
