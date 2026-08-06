@@ -1,0 +1,52 @@
+name: Terraform
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: Apply the reviewed Terraform plan.
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hcp-terraform-port-status
+  cancel-in-progress: false
+
+jobs:
+  terraform:
+    runs-on: ubuntu-latest
+    env:
+      TF_IN_AUTOMATION: "true"
+      TF_VAR_port_client_id: ${{ secrets.PORT_CLIENT_ID }}
+      TF_VAR_port_client_secret: ${{ secrets.PORT_CLIENT_SECRET }}
+      TF_VAR_tfe_token: ${{ secrets.TFE_TOKEN }}
+      TF_VAR_hcp_notification_token: ${{ secrets.HCP_NOTIFICATION_TOKEN }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: hashicorp/setup-terraform@v3
+
+      - name: Check formatting
+        run: terraform fmt -check -recursive
+
+      - name: Initialize
+        run: terraform init -input=false
+
+      - name: Validate
+        run: terraform validate
+
+      - name: Plan
+        run: terraform plan -input=false -out=tfplan
+
+      - name: Apply
+        if: github.event_name == 'workflow_dispatch' && inputs.apply == true
+        run: terraform apply -input=false -auto-approve tfplan
