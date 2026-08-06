@@ -40,6 +40,9 @@ and update timestamp.
 - A Port client ID and secret with permission to manage webhooks.
 - An HCP Terraform user or team token with permission to manage project
   notification configurations.
+- An S3 bucket used for shared Terraform state. The GitHub Actions workflow
+  stores this stack's state at `simon-port/port-status/terraform.tfstate` and
+  uses S3 lockfiles for concurrency control.
 
 Export credentials without committing them:
 
