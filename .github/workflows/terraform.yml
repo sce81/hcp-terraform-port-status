@@ -45,6 +45,13 @@ jobs:
       - name: Validate
         run: terraform validate
 
+      - name: Import existing CE webhook
+        if: github.event_name == 'workflow_dispatch' && inputs.apply == true
+        run: >-
+          terraform import
+          module.ce_github_actions_run_status.port_webhook.ce_github_actions_run_status
+          ce_github_actions_run_status || true
+
       - name: Plan
         run: terraform plan -input=false -out=tfplan
 
