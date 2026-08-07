@@ -53,3 +53,9 @@ variable "ce_webhook_secret" {
   type        = string
   sensitive   = true
 }
+
+variable "aws_region" {
+  description = "AWS region for the CE workflow callback adapter."
+  type        = string
+  default     = "eu-west-1"
+}

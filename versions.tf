@@ -12,5 +12,13 @@ terraform {
       source  = "hashicorp/tfe"
       version = ">= 0.65.0, < 1.0.0"
     }
+    aws = {
+      source  = "hashicorp/aws"
+      version = "~> 6.0"
+    }
+    archive = {
+      source  = "hashicorp/archive"
+      version = "~> 2.7"
+    }
   }
 }
