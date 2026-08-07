@@ -23,6 +23,7 @@ resource "port_webhook" "ce_github_actions_run_status" {
           status             = ".body.deployment.status"
           environment        = ".body.deployment.environment"
           project            = ".body.deployment.project"
+          pipeline           = ".body.deployment.pipeline"
           function_name      = ".body.deployment.function_name"
           github_actions_url = ".body.deployment.github_actions_url"
           requested_at       = ".body.deployment.requested_at"
