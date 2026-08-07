@@ -15,14 +15,15 @@ resource "port_webhook" "ce_github_actions_run_status" {
     {
       blueprint = "community_lambda_deployment"
       operation = { type = "create" }
-      filter    = ".body.event == \"apply\""
+      filter    = ".body.event as $event | [\"plan_started\", \"apply_started\", \"apply_succeeded\", \"execution_failed\"] | index($event) != null"
       entity = {
         identifier = ".body.deployment.identifier"
         title      = ".body.deployment.identifier"
         properties = {
-          status             = "'Succeeded'"
+          status             = ".body.deployment.status"
           environment        = ".body.deployment.environment"
           project            = ".body.deployment.project"
+          pipeline           = ".body.deployment.pipeline"
           function_name      = ".body.deployment.function_name"
           github_actions_url = ".body.deployment.github_actions_url"
           requested_at       = ".body.deployment.requested_at"
@@ -36,7 +37,7 @@ resource "port_webhook" "ce_github_actions_run_status" {
     {
       blueprint = "aws_lambda_function"
       operation = { type = "create" }
-      filter    = ".body.event == \"apply\""
+      filter    = ".body.event == \"apply_succeeded\""
       entity = {
         identifier = ".body.lambda.identifier"
         title      = ".body.lambda.identifier"
