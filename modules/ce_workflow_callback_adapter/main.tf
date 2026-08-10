@@ -48,7 +48,11 @@ data "archive_file" "callback_adapter" {
           event_name = payload["event"]
           status = payload["deployment"]["status"]
           stage = payload["deployment"]["stage"]
-          terminal = {"apply_completed": "SUCCESS", "execution_failed": "FAILED"}.get(event_name)
+          terminal = {
+              "plan_completed": "SUCCESS",
+              "apply_completed": "SUCCESS",
+              "execution_failed": "FAILED",
+          }.get(event_name)
           update = {"status": "COMPLETED" if terminal else "IN_PROGRESS", "output": {"stage": stage}}
           if terminal:
               update["result"] = terminal
