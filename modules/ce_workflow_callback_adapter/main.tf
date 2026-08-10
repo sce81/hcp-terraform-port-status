@@ -57,12 +57,15 @@ data "archive_file" "callback_adapter" {
           if terminal:
               update["result"] = terminal
           request(f"https://api.port.io/v1/workflows/nodes/runs/{node_run_id}", "PATCH", update, token)
-          request(
-              f"https://api.port.io/v1/workflows/nodes/runs/{node_run_id}/logs",
-              "POST",
-              {"logs": [{"level": "ERROR" if terminal == "FAILED" else "INFO", "message": f"Terraform CE: {stage} ({status})"}]},
-              token,
-          )
+          try:
+              request(
+                  f"https://api.port.io/v1/workflows/nodes/runs/{node_run_id}/logs",
+                  "POST",
+                  {"logs": [{"level": "ERROR" if terminal == "FAILED" else "INFO", "message": f"Terraform CE: {stage} ({status})"}]},
+                  token,
+              )
+          except Exception:
+              pass
           return {"statusCode": 200, "body": ""}
     PYTHON
     filename = "lambda_function.py"
