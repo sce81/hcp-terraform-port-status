@@ -7,3 +7,7 @@ provider "port" {
 provider "tfe" {
   token = var.tfe_token
 }
+
+provider "aws" {
+  region = var.aws_region
+}
