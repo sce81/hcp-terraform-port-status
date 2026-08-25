@@ -1,0 +1,5 @@
+{
+  "name": "hcp-terraform-port-status",
+  "user": "ubuntu",
+  "install": "bash /agent/repos/hcp-terraform-port-status/.cursor/install.sh"
+}
